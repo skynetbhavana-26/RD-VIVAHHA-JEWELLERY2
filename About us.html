@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>RD VIVAHA JEWELLERY | About Us</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #070504;
+      font-family: 'Inter', sans-serif;
+      color: #ece3d0;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, .logo, .hero-title, .section-title, .cta-text, .footer-logo, .collection-tab {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    :root {
+      --gold-subtle: #C9A03D;
+      --gold-mid: #D4AF37;
+      --gold-light: #F2E0B0;
+      --gold-dark: #9E7926;
+      --black-bg: #070504;
+      --black-light: #0f0c09;
+    }
+
+    ::-webkit-scrollbar { width: 6px; background: #0f0d0a; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+    /* ====== STICKY HEADER with SCANNING ANIMATION ====== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 5, 4, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 0.8rem 5%;
+      transition: all 0.3s ease;
+      overflow: visible;
+      position: relative;
+    }
+    
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 30%;
+      width: 40%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #FFD700 25%, #FFF8DC 50%, #FFD700 75%, transparent 100%);
+      box-shadow: 0 0 12px #FFD700, 0 0 8px #DAA520;
+      animation: scanMove 2.4s linear infinite;
+      z-index: 999;
+    }
+    
+    @keyframes scanMove {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    .header.scrolled { padding: 0.5rem 5%; background: rgba(7, 5, 4, 0.98); }
+    
+    .header__navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    
+    .header__logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .logo-img {
+      width: auto;
+      position: relative;
+      top: -8px;
+    }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #EAD6A8, #C9A03D);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+    /* DESKTOP LOGO + NAME BIGGER */
+    @media (min-width: 801px) {
+      .logo-img{
+        height: 90px !important;
+        width: auto;
+        top: -10px;
+      }
+      .logo-text{
+        font-size: 2rem !important;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+      }
+      .header{
+        padding: 1rem 5%;
+      }
+    }
+
+    .header__menus {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .header__menus a {
+      color: #e2d8c2;
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .header__menus a:hover { color: var(--gold-mid); text-shadow: 0 0 4px rgba(212,175,55,0.5); }
+    
+    /* ====== MEGA DROPDOWN ====== */
+    .nav-item-mega {
+      position: relative;
+    }
+
+    .mega-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(7, 5, 4, 0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      width: 900px;
+      max-width: 90vw;
+      padding: 1rem 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      z-index: 2000;
+      pointer-events: none;
+    }
+
+    .nav-item-mega:hover .mega-dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(6px);
+    }
+
+    .mega-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .mega-col h4 {
+      color: #D4AF37;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .mega-col ul {
+      list-style: none;
+    }
+
+    .mega-col li {
+      margin-bottom: 0.35rem;
+    }
+
+    .mega-col a {
+      text-decoration: none;
+      color: #c8bba0;
+      font-size: 0.8rem;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .mega-col a:hover {
+      color: #D4AF37;
+    }
+
+    .mega-feature-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.02));
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .mega-feature-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+    }
+
+    .feature-content {
+      padding: 0.6rem;
+    }
+
+    .feature-content h5 {
+      color: #D4AF37;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-content p {
+      color: #c8bba0;
+      font-size: 0.7rem;
+    }
+
+    .feature-content .shop-now {
+      color: #D4AF37;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .mega-divider {
+      margin-top: 0.8rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .mega-divider span {
+      color: #c8bba0;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mega-divider span i {
+      color: #D4AF37;
+    }
+
+    /* ====== LIGHT MODE MEGA DROPDOWN ====== */
+    body.manual-light .mega-dropdown {
+      background: rgba(248, 242, 234, 0.98) !important;
+      backdrop-filter: blur(16px) !important;
+      border-color: rgba(212, 175, 55, 0.5) !important;
+    }
+
+    body.manual-light .mega-col h4 {
+      color: #B8860B !important;
+      border-bottom-color: rgba(212, 175, 55, 0.4) !important;
+    }
+
+    body.manual-light .mega-col a {
+      color: #5a4a32 !important;
+    }
+
+    body.manual-light .mega-col a:hover {
+      color: #B8860B !important;
+    }
+
+    body.manual-light .mega-feature-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.04)) !important;
+      border-color: rgba(212, 175, 55, 0.4) !important;
+    }
+
+    body.manual-light .feature-content p {
+      color: #5a4a32 !important;
+    }
+
+    body.manual-light .mega-divider {
+      border-top-color: rgba(212, 175, 55, 0.4) !important;
+    }
+
+    body.manual-light .mega-divider span {
+      color: #5a4a32 !important;
+    }
+
+    .header__icons {
+      display: none !important;
+    }
+
+    .search-overlay {
+      display: none !important;
+    }
+
+    .cart-sidebar {
+      display: none !important;
+    }
+
+    .navbar-toggler { display: none; background: none; border: none; cursor: pointer; }
+    .navbar-toggler-icon { display: flex; flex-direction: column; gap: 5px; }
+    .navbar-toggler-icon span { width: 25px; height: 2px; background: var(--gold-light); }
+    
+    .menu-sidebar {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 80%;
+      max-width: 320px;
+      height: 100%;
+      background: #0a0805;
+      z-index: 2000;
+      transition: 0.4s ease;
+      padding: 2rem;
+      border-right: 1px solid rgba(212,175,55,0.4);
+      overflow-y: auto;
+    }
+    .menu-sidebar.open { left: 0; }
+    .close-menu { position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; cursor: pointer; color: var(--gold-mid); }
+    .navbar-sidebar { list-style: none; margin-top: 3rem; }
+    .navbar-sidebar li { margin-bottom: 1.5rem; }
+    .navbar-sidebar a { color: var(--gold-light); text-decoration: none; font-size: 1.3rem; font-family: 'Cormorant Garamond'; cursor: pointer; }
+
+    /* ====== MOBILE JEWELLERY SUBMENU ====== */
+    .mobile-jewellery-parent {
+      margin-bottom: 1.5rem;
+    }
+
+    .mobile-jewellery-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .mobile-jewellery-toggle a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 1.3rem;
+      font-family: 'Cormorant Garamond';
+      cursor: pointer;
+    }
+
+    .mobile-jewellery-toggle i {
+      color: var(--gold-light);
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .mobile-submenu {
+      display: none;
+      padding-left: 20px;
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+
+    .mobile-submenu.show {
+      display: block;
+    }
+
+    .mobile-submenu li {
+      margin-bottom: 0.8rem;
+    }
+
+    .mobile-submenu a {
+      color: #c8bba0 !important;
+      text-decoration: none;
+      font-size: 1rem !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    .mobile-submenu a:hover {
+      color: var(--gold-mid) !important;
+    }
+
+    body.manual-light .mobile-submenu a {
+      color: #5a4a32 !important;
+    }
+    body.manual-light .mobile-submenu a:hover {
+      color: #B8860B !important;
+    }
+    body.manual-light .mobile-jewellery-toggle a {
+      color: #3A2F1F !important;
+    }
+    body.manual-light .mobile-jewellery-toggle i {
+      color: #5a4a32 !important;
+    }
+
+    .btn-gold {
+      background: transparent;
+      border: 1.2px solid var(--gold-mid);
+      color: var(--gold-light);
+      padding: 12px 32px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.4s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-gold:hover { background: var(--gold-mid); color: #070504; box-shadow: 0 0 15px rgba(212,175,55,0.6); transform: translateY(-2px); }
+
+    /* ========== SHOP MODAL CARD ========== */
+    .shop-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+    }
+    .shop-modal.active {
+      display: flex;
+    }
+    .modal-card {
+      background: #0f0c09;
+      border: 1px solid var(--gold-mid);
+      border-radius: 28px;
+      max-width: 480px;
+      width: 90%;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.6);
+      animation: fadeInUp 0.3s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-card i.fa-gem {
+      font-size: 3rem;
+      color: var(--gold-mid);
+      margin-bottom: 1rem;
+    }
+    .modal-card h3 {
+      font-size: 1.8rem;
+      font-family: 'Cormorant Garamond';
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+    .modal-card p {
+      color: #bcb09b;
+      margin-bottom: 1.8rem;
+      font-size: 0.95rem;
+    }
+    .store-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .modal-store-btn {
+      background: #1c1814;
+      border: 1px solid var(--gold-subtle);
+      padding: 12px 24px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .modal-store-btn i {
+      font-size: 1.5rem;
+    }
+    .modal-store-btn:hover {
+      background: var(--gold-mid);
+      color: #070504;
+      border-color: var(--gold-mid);
+    }
+    .close-modal {
+      background: none;
+      border: none;
+      color: #8f8468;
+      margin-top: 1rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-decoration: underline;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1612;
+      color: var(--gold-mid);
+      padding: 12px 24px;
+      border-radius: 40px;
+      border: 1px solid var(--gold-mid);
+      z-index: 3500;
+      font-size: 0.9rem;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: 0.3s;
+      pointer-events: none;
+    }
+    .toast-msg.show { opacity: 1; bottom: 50px; }
+
+    /* ====== ABOUT US SPECIFIC STYLES ====== */
+    .about-hero {
+      padding: 6rem 5% 4rem;
+      text-align: center;
+      background: #0a0805;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .about-hero h1 {
+      font-size: 4rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .about-hero p {
+      font-size: 1.2rem;
+      color: #bcb09b;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+    .about-story {
+      padding: 5rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      background: #070504;
+    }
+    .about-story img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    .about-story h2 {
+      font-size: 2.8rem;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+    .about-story p {
+      color: #bcb09b;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .about-values {
+      padding: 5rem 5%;
+      background: #0a0805;
+      text-align: center;
+    }
+    .about-values h2 {
+      font-size: 2.8rem;
+      color: var(--gold-light);
+      margin-bottom: 3rem;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .value-card {
+      background: #0f0c09;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+    .value-card:hover {
+      border-color: var(--gold-mid);
+      transform: translateY(-5px);
+    }
+    .value-card i {
+      font-size: 2.5rem;
+      color: var(--gold-mid);
+      margin-bottom: 1rem;
+    }
+    .value-card h3 {
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+    .value-card p {
+      color: #bcb09b;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .contact-buttons {
+      padding: 3rem 5% 5rem;
+      background: #070504;
+      text-align: center;
+    }
+    .contact-buttons h2 {
+      font-size: 2.5rem;
+      color: var(--gold-light);
+      margin-bottom: 2rem;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .btn-group .btn-gold {
+      min-width: 180px;
+    }
+
+    .app-download-section {
+      padding: 4rem 5%;
+      background: #0a0805;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .app-download-section h2 {
+      font-size: 2.5rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .app-download-section p {
+      color: #bcb09b;
+      margin-bottom: 2rem;
+    }
+
+    footer { background: #050302; padding: 2rem 5%; border-top: 1px solid rgba(212,175,55,0.25); }
+    .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: #bcb09b; text-decoration: none; font-size: 0.9rem; cursor: pointer; }
+    .footer-copyright { color: #bcb09b; font-size: 0.85rem; text-align: center; }
+    .social-icons { display: flex; gap: 1rem; }
+    .social-icons a { color: #bcb09b; font-size: 1.2rem; transition: 0.2s; }
+    .social-icons a:hover { color: var(--gold-mid); transform: translateY(-3px); }
+
+    /* Light Mode Overrides */
+    body.manual-light {
+      background: #FDF9F2 !important;
+      color: #3A2F1F !important;
+    }
+    body.manual-light .header {
+      background: rgba(255, 250, 242, 0.95) !important;
+    }
+    body.manual-light .header.scrolled {
+      background: rgba(255, 250, 242, 0.98) !important;
+    }
+    body.manual-light .header__menus a {
+      color: #5a4a32 !important;
+    }
+    body.manual-light .header__menus a:hover {
+      color: var(--gold-mid) !important;
+    }
+    body.manual-light .navbar-toggler-icon span {
+      background: #5a4a32 !important;
+    }
+    body.manual-light .about-hero,
+    body.manual-light .about-story,
+    body.manual-light .about-values,
+    body.manual-light .contact-buttons,
+    body.manual-light .app-download-section {
+      background: #FFF8EE !important;
+    }
+    body.manual-light .about-hero h1,
+    body.manual-light .about-story h2,
+    body.manual-light .about-values h2,
+    body.manual-light .contact-buttons h2,
+    body.manual-light .app-download-section h2 {
+      color: #3A2F1F !important;
+    }
+    body.manual-light .about-hero p,
+    body.manual-light .about-story p,
+    body.manual-light .value-card p {
+      color: #5a4a32 !important;
+    }
+    body.manual-light .value-card {
+      background: #FFFFFF !important;
+      border-color: rgba(212, 175, 55, 0.35) !important;
+    }
+    body.manual-light .value-card h3 {
+      color: #3A2F1F !important;
+    }
+    body.manual-light .modal-card {
+      background: #FFFFFF !important;
+    }
+    body.manual-light .modal-card h3 {
+      color: #3A2F1F !important;
+    }
+    body.manual-light .modal-card p {
+      color: #5a4a32 !important;
+    }
+    body.manual-light .modal-store-btn {
+      background: #F5EEE3 !important;
+      color: #3A2F1F !important;
+    }
+    body.manual-light .modal-store-btn:hover {
+      background: var(--gold-mid) !important;
+      color: #FFF8EE !important;
+    }
+    body.manual-light .logo-text {
+      background: linear-gradient(135deg, #B8860B, #D4AF37) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+    }
+    body.manual-light footer {
+      background: #F5EEE3 !important;
+      border-top-color: rgba(212, 175, 55, 0.4) !important;
+    }
+    body.manual-light .footer-links a,
+    body.manual-light .footer-copyright {
+      color: #5A4A32 !important;
+    }
+    body.manual-light .social-icons a {
+      color: #5A4A32 !important;
+    }
+    body.manual-light .social-icons a:hover {
+      color: var(--gold-mid) !important;
+    }
+    body.manual-light .menu-sidebar {
+      background: #FFF8EE !important;
+      border-right-color: rgba(212, 175, 55, 0.5) !important;
+    }
+    body.manual-light .navbar-sidebar a {
+      color: #3A2F1F !important;
+    }
+    body.manual-light .close-menu {
+      color: #5a4a32 !important;
+    }
+    body.manual-light .btn-gold {
+      color: #5a4a32 !important;
+      border-color: var(--gold-mid) !important;
+    }
+    body.manual-light .btn-gold:hover {
+      background: var(--gold-mid) !important;
+      color: #FFF8EE !important;
+    }
+
+    @media (prefers-color-scheme: light) {
+      body { background: #FDF9F2 !important; color: #3A2F1F !important; }
+      .header { background: rgba(255, 250, 242, 0.95) !important; }
+      .header.scrolled { background: rgba(255, 250, 242, 0.98) !important; }
+      .header__menus a { color: #5a4a32 !important; }
+      .header__menus a:hover { color: var(--gold-mid) !important; }
+      .navbar-toggler-icon span { background: #5a4a32 !important; }
+      .about-hero, .about-story, .about-values, .contact-buttons, .app-download-section { background: #FFF8EE !important; }
+      .about-hero h1, .about-story h2, .about-values h2, .contact-buttons h2, .app-download-section h2 { color: #3A2F1F !important; }
+      .about-hero p, .about-story p, .value-card p { color: #5a4a32 !important; }
+      .value-card { background: #FFFFFF !important; border-color: rgba(212, 175, 55, 0.35) !important; }
+      .value-card h3 { color: #3A2F1F !important; }
+      .logo-text { background: linear-gradient(135deg, #B8860B, #D4AF37) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+      footer { background: #F5EEE3 !important; border-top-color: rgba(212, 175, 55, 0.4) !important; }
+      .footer-links a, .footer-copyright { color: #5A4A32 !important; }
+      .social-icons a { color: #5A4A32 !important; }
+      .social-icons a:hover { color: var(--gold-mid) !important; }
+      .menu-sidebar { background: #FFF8EE !important; border-right-color: rgba(212, 175, 55, 0.5) !important; }
+      .navbar-sidebar a { color: #3A2F1F !important; }
+      .close-menu { color: #5a4a32 !important; }
+      .btn-gold { color: #5a4a32 !important; border-color: var(--gold-mid) !important; }
+      .btn-gold:hover { background: var(--gold-mid) !important; color: #FFF8EE !important; }
+    }
+
+    @media (prefers-color-scheme: light) and (max-width: 800px) {
+      body { background: #E8DEC9 !important; color: #2C2418 !important; }
+      .header { background: rgba(218, 205, 175, 0.96) !important; }
+      .header.scrolled { background: rgba(210, 196, 162, 0.98) !important; }
+      .header__menus a { color: #3A2F1F !important; }
+      .navbar-toggler-icon span { background: #9E7926 !important; }
+      .about-hero, .about-story, .about-values, .contact-buttons, .app-download-section { background: #DDD0B6 !important; }
+      .value-card { background: #F2E8D5 !important; color: #2C2418 !important; border-color: rgba(158, 121, 38, 0.4) !important; }
+      .value-card h3 { color: #2C2418 !important; }
+      .value-card p { color: #5C4A2E !important; }
+      .about-hero h1, .about-story h2, .about-values h2, .contact-buttons h2, .app-download-section h2 { color: #2C2418 !important; }
+      .about-hero p, .about-story p { color: #5C4A2E !important; }
+      footer { background: #D4C4A5 !important; border-top-color: rgba(158, 121, 38, 0.5) !important; }
+      .footer-links a, .footer-copyright { color: #3A2F1F !important; }
+      .social-icons a { color: #8B7355 !important; }
+      .social-icons a:hover { color: #B8860B !important; }
+      .menu-sidebar { background: #DDD0B6 !important; border-right-color: rgba(158, 121, 38, 0.5) !important; }
+      .navbar-sidebar a { color: #2C2418 !important; }
+      .close-menu { color: #9E7926 !important; }
+      .btn-gold { color: #3A2F1F !important; border-color: #B8860B !important; }
+      .btn-gold:hover { background: #B8860B !important; color: #E8DEC9 !important; }
+      .logo-text { background: linear-gradient(135deg, #B8860B, #D4AF37, #C9A03D) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+    }
+
+    @media (max-width: 800px) {
+      .header__menus { display: none; }
+      .navbar-toggler { display: block; }
+      .header__navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        gap: 0;
+        position: relative;
+      }
+      .header__logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        flex-shrink: 0;
+        position: static;
+        transform: none;
+        margin-top: -15px;
+        margin-left: -15px;
+      }
+      .logo-img {
+        display: block !important;
+        height: 75px !important;
+        width: auto;
+        position: relative;
+        top: -6px;
+      }
+      .logo-text {
+        font-size: 1.8rem !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      .navbar-toggler {
+        display: block;
+        order: 2;
+        z-index: 10;
+        background: none;
+        border: none;
+        cursor: pointer;
+        position: static;
+        flex-shrink: 0;
+        position: relative;
+        top: -3px;
+      }
+      .navbar-toggler-icon span {
+        width: 30px;
+        height: 3px;
+      }
+      .header__icons { display: none !important; }
+      .header::after { left: 20%; width: 60%; }
+      .footer-container { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; margin-bottom: 0.5rem; }
+      .about-story { grid-template-columns: 1fr; }
+      .about-hero h1 { font-size: 2.8rem; }
+      .about-story h2, .about-values h2, .contact-buttons h2, .app-download-section h2 { font-size: 2rem; }
+      .btn-group { flex-direction: column; align-items: center; }
+      .btn-group .btn-gold { width: 100%; max-width: 300px; }
+    }
+
+    @media (max-width: 700px) {
+      .logo-text { font-size: 1.7rem !important; }
+      .logo-img { height: 70px !important; }
+      .header__logo { margin-top: -12px; }
+    }
+    @media (max-width: 600px) {
+      .logo-text { font-size: 1.6rem !important; }
+      .logo-img { height: 65px !important; }
+      .navbar-toggler-icon span { width: 28px; height: 3px; }
+      .header__logo { margin-top: -10px; }
+    }
+    @media (max-width: 500px) {
+      .logo-text { font-size: 1.4rem !important; }
+      .logo-img { height: 60px !important; }
+      .header__logo { margin-top: -8px; }
+    }
+    @media (max-width: 400px) {
+      .logo-text { font-size: 1.2rem !important; }
+      .logo-img { height: 55px !important; }
+      .navbar-toggler-icon span { width: 25px; height: 2.5px; }
+      .header__logo { margin-top: -6px; }
+    }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      background: linear-gradient(180deg, #161616 0%, #090909 100%);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+    }
+    .theme-option {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: .3s;
+    }
+    .theme-option i { font-size: 20px; }
+    .theme-option.active {
+      background: #2b2b2b;
+      box-shadow: 0 0 20px rgba(212,175,55,.25), inset 0 0 10px rgba(255,255,255,.05);
+    }
+    .theme-option.active i { color: #D4AF37; }
+    .theme-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255,255,255,.12);
+    }
+    body.manual-light .theme-toggle {
+      background: linear-gradient(180deg, rgba(217,194,147,.85), rgba(207,182,129,.85));
+      border: 1px solid rgba(196,170,115,.6);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,.25), 0 2px 8px rgba(0,0,0,.08);
+    }
+    body.manual-light .theme-option { color: #3d2d14; }
+    body.manual-light .theme-option.active {
+      background: rgba(197,177,143,.75);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,.20), 0 2px 6px rgba(0,0,0,.06);
+    }
+    body.manual-light .theme-option.active i { color: #3d2d14; }
+    body.manual-light .theme-divider { background: rgba(139,110,58,.18); }
+
+    @media(max-width:800px){
+      .desktop-only { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<header class="header">
+  <div class="header__navbar">
+    <a href="index.html" class="header__logo">
+      <img src="https://rdcollege.in/images/rd.png" alt="RD Logo" class="logo-img" onerror="this.style.display='none'">
+      <span class="logo-text">RD VIVAHHA JEWELLERY</span>
+    </a>
+    <ul class="header__menus">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="About us.html">About Us</a></li>
+      <li class="nav-item-mega">
+        <span class="nav-link" style="cursor:pointer; color:#e2d8c2; font-family:'Cormorant Garamond',serif; font-size:1.2rem;">Jewellery ▼</span>
+        <div class="mega-dropdown">
+          <div class="mega-grid">
+            <div class="mega-col">
+              <h4>ALL JEWELRY</h4>
+              <ul>
+                <li><a href="All jewellery.html">Earrings</a></li>
+                <li><a href="All jewellery.html">Rings</a></li>
+                <li><a href="All jewellery.html">Necklace</a></li>
+                <li><a href="All jewellery.html">Bracelets</a></li>
+                <li><a href="All jewellery.html">New In</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>GOLD</h4>
+              <ul>
+                <li><a href="All jewellery.html">Gold Jewelry</a></li>
+                <li><a href="All jewellery.html">Rose Gold Jewelry</a></li>
+                <li><a href="All jewellery.html">Platinum Jewelry</a></li>
+                <li><a href="All jewellery.html">Sterling Silver Jewelry</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>SHOP GEMSTONE</h4>
+              <ul>
+                <li><a href="All jewellery.html">Diamond Jewelry</a></li>
+                <li><a href="All jewellery.html">Pearl Jewelry</a></li>
+                <li><a href="All jewellery.html">Turquoise Jewelry</a></li>
+                <li><a href="All jewellery.html">Color Gemstone Jewelry</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>COLLECTIONS</h4>
+              <ul>
+                <li><a href="All jewellery.html">Diamond Jewelry</a></li>
+                <li><a href="All jewellery.html">Lab Grown Diamond</a></li>
+                <li><a href="All jewellery.html">Platinum Jewelry</a></li>
+                <li><a href="All jewellery.html">Gold Jewelry</a></li>
+                <li><a href="All jewellery.html">Bridal Sets</a></li>
+              </ul>
+            </div>
+            <div class="mega-feature-card">
+              <img src="https://raw.githubusercontent.com/skynetbhavana-26/images-/refs/heads/main/jewl10.png" alt="Bridal Collection">
+              <div class="feature-content">
+                <h5>Bridal Collection</h5>
+              </div>
+            </div>
+          </div>
+          <div class="mega-divider">
+            <span><i class="fas fa-gem"></i> Free Shipping</span>
+            <span><i class="fas fa-shield-alt"></i> 100% Hallmarked</span>
+            <span><i class="fas fa-exchange-alt"></i> Easy Returns</span>
+          </div>
+        </div>
+      </li>
+      <li><a id="shopMenuLink" style="cursor:pointer;">Shop</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="theme-toggle desktop-only">
+      <div class="theme-option active" data-theme="dark">
+        <i class="fas fa-moon"></i>
+      </div>
+      <div class="theme-divider"></div>
+      <div class="theme-option" data-theme="light">
+        <i class="fas fa-sun"></i>
+      </div>
+    </div>
+    <button class="navbar-toggler" id="mobileMenuBtn">
+      <div class="navbar-toggler-icon">
+        <span></span><span></span><span></span>
+      </div>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Sidebar -->
+<div class="menu-sidebar" id="mobileSidebar">
+  <div class="close-menu" id="closeSidebar"><i class="fas fa-times"></i></div>
+  <ul class="navbar-sidebar">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="About us.html">About Us</a></li>
+    <li class="mobile-jewellery-parent">
+      <div class="mobile-jewellery-toggle">
+        <a style="cursor:pointer;">Jewellery</a>
+        <i class="fas fa-chevron-down submenu-arrow"></i>
+      </div>
+      <ul class="mobile-submenu" id="mobileJewellerySub">
+        <li><a href="All jewellery.html">All Jewelry</a></li>
+        <li><a href="All jewellery.html">Gold Jewelry</a></li>
+        <li><a href="All jewellery.html">Diamond Jewelry</a></li>
+        <li><a href="All jewellery.html">Bridal Collection</a></li>
+        <li><a href="All jewellery.html">Men's Collection</a></li>
+        <li><a href="All jewellery.html">Kids Collection</a></li>
+      </ul>
+    </li>
+    <li><a id="mobileShopLink" style="cursor:pointer;">Shop</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<!-- SHOP MODAL -->
+<div id="shopModal" class="shop-modal">
+  <div class="modal-card">
+    <i class="fas fa-gem"></i>
+    <h3>RD VIVAHA CHIT APP</h3>
+    <p>To explore our exclusive jewellery collections & savings, download the app</p>
+    <div class="store-row">
+      <div id="modalPlayBtn" class="modal-store-btn"><i class="fab fa-google-play"></i> Play Store</div>
+      <div id="modalAppBtn" class="modal-store-btn"><i class="fab fa-apple"></i> App Store</div>
+    </div>
+    <button class="close-modal" id="closeModalBtn">Close</button>
+  </div>
+</div>
+
+<!-- ABOUT HERO -->
+<section class="about-hero" data-aos="fade-down">
+  <h1>About RD VIVAHA</h1>
+  <p>We believe every piece of jewellery tells a story — of love, tradition, and timeless elegance. Since our inception, we have been crafting heirlooms that celebrate life's most precious moments.</p>
+  <a href="#" class="btn-gold" id="aboutExploreBtn">Explore Our Story</a>
+</section>
+
+<!-- ABOUT STORY -->
+<section class="about-story" data-aos="fade-right">
+  <img src="https://raw.githubusercontent.com/skynetbhavana-26/images-/refs/heads/main/redgirl.png" alt="Our Story">
+  <div>
+    <h2>Our Legacy</h2>
+    <p>RD VIVAHA JEWELLERY is a name synonymous with trust, quality, and exquisite craftsmanship. With decades of experience in the jewellery industry, we bring you designs that blend traditional artistry with modern aesthetics.</p>
+    <p>Every piece is meticulously crafted using the finest materials, ensuring it stands the test of time. Our commitment to excellence has made us a preferred choice for bridal jewellery and everyday elegance.</p>
+    <a href="#" class="btn-gold">Know More</a>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="about-values" data-aos="fade-up">
+  <h2>Our Core Values</h2>
+  <div class="values-grid">
+    <div class="value-card">
+      <i class="fas fa-gem"></i>
+      <h3>Uncompromising Quality</h3>
+      <p>We source only the finest gold, diamonds, and gemstones to ensure every piece is a masterpiece.</p>
+    </div>
+    <div class="value-card">
+      <i class="fas fa-hand-holding-heart"></i>
+      <h3>Trust & Transparency</h3>
+      <p>Hallmarked jewellery with complete transparency in pricing and purity.</p>
+    </div>
+    <div class="value-card">
+      <i class="fas fa-paint-brush"></i>
+      <h3>Artisanal Craftsmanship</h3>
+      <p>Our skilled artisans pour their heart into every design, creating jewellery that tells a story.</p>
+    </div>
+    <div class="value-card">
+      <i class="fas fa-smile"></i>
+      <h3>Customer First</h3>
+      <p>Your happiness is our priority. We are with you at every step of your jewellery journey.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BUTTONS -->
+<section class="contact-buttons" data-aos="fade-up">
+  <h2>Get in Touch</h2>
+  <div class="btn-group">
+    <a href="#" class="btn-gold" id="whatsappBtn"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+    <a href="#" class="btn-gold" id="bookAppointmentBtn"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+    <a href="#" class="btn-gold" id="quickEnquiryBtn"><i class="fas fa-envelope"></i> Quick Enquiry</a>
+  </div>
+</section>
+
+<!-- APP DOWNLOAD -->
+<section class="app-download-section" data-aos="fade-up">
+  <h2>Manage Your Savings with Ease</h2>
+  <p>To use this scheme & manage your savings, download RD VIVAHA CHIT APP</p>
+  <div class="store-row">
+    <div id="appPlayBtn" class="modal-store-btn"><i class="fab fa-google-play"></i> Play Store</div>
+    <div id="appAppBtn" class="modal-store-btn"><i class="fab fa-apple"></i> App Store</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="collections.html">Collections</a>
+      <a id="footerShopLink" style="cursor:pointer;">Shop</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copyright">© 2026 RD VIVAHA JEWELLERY — Eternal Craftsmanship</div>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-pinterest"></i></a>
+    </div>
+  </div>
+</footer>
+
+<div id="toastMsg" class="toast-msg">✨ Action completed</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+
+  // Header scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu toggle
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const sidebar = document.getElementById('mobileSidebar');
+  const closeSide = document.getElementById('closeSidebar');
+  mobileBtn.addEventListener('click', () => sidebar.classList.add('open'));
+  closeSide.addEventListener('click', () => sidebar.classList.remove('open'));
+  document.querySelectorAll('.navbar-sidebar a').forEach(l => l.addEventListener('click', () => sidebar.classList.remove('open')));
+
+  // Mobile jewellery submenu toggle
+  const toggleParent = document.querySelector('.mobile-jewellery-parent');
+  const submenu = document.getElementById('mobileJewellerySub');
+  const arrow = document.querySelector('.submenu-arrow');
+  if (toggleParent && submenu && arrow) {
+    toggleParent.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') return;
+      submenu.classList.toggle('show');
+      arrow.classList.toggle('fa-chevron-down');
+      arrow.classList.toggle('fa-chevron-up');
+    });
+  }
+
+  // Toast message
+  function showToast(msg) {
+    let toast = document.getElementById('toastMsg');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  // Shop Modal
+  const modal = document.getElementById('shopModal');
+  const shopLinks = document.querySelectorAll('#shopMenuLink, #mobileShopLink, #footerShopLink');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  function openModal() { modal.classList.add('active'); }
+  function closeModal() { modal.classList.remove('active'); }
+  shopLinks.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); openModal(); }));
+  closeModalBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+  // App download buttons
+  function redirectToPlayStore() {
+    window.open('https://play.google.com/store/search?q=RD+Vivaha+Chit&c=apps', '_blank');
+    showToast('📲 Redirecting to Play Store');
+  }
+  function redirectToAppStore() {
+    window.open('https://apps.apple.com/us/app/rd-vivaha-chit/id666666666', '_blank');
+    showToast('📲 Redirecting to App Store');
+  }
+  document.getElementById('modalPlayBtn')?.addEventListener('click', redirectToPlayStore);
+  document.getElementById('modalAppBtn')?.addEventListener('click', redirectToAppStore);
+  document.getElementById('appPlayBtn')?.addEventListener('click', redirectToPlayStore);
+  document.getElementById('appAppBtn')?.addEventListener('click', redirectToAppStore);
+
+  // Contact buttons
+  document.getElementById('whatsappBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.open('https://wa.me/919999999999', '_blank');
+    showToast('📱 Opening WhatsApp...');
+  });
+  document.getElementById('bookAppointmentBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    showToast('📅 Appointment booking page coming soon!');
+  });
+  document.getElementById('quickEnquiryBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    showToast('📧 Quick enquiry form coming soon!');
+  });
+  document.getElementById('aboutExploreBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('.about-story').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Theme toggle
+  const themeBtns = document.querySelectorAll(".theme-option");
+  themeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      themeBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const theme = btn.dataset.theme;
+      if (theme === "light") {
+        document.body.classList.add("manual-light");
+        localStorage.setItem("theme", "light");
+      } else {
+        document.body.classList.remove("manual-light");
+        localStorage.setItem("theme", "dark");
+      }
+    });
+  });
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light") {
+    document.body.classList.add("manual-light");
+    document.querySelector('[data-theme="light"]')?.classList.add("active");
+    document.querySelector('[data-theme="dark"]')?.classList.remove("active");
+  } else {
+    document.querySelector('[data-theme="dark"]')?.classList.add("active");
+    document.querySelector('[data-theme="light"]')?.classList.remove("active");
+  }
+</script>
+</body>
+</html>
